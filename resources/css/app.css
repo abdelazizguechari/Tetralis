@@ -1,0 +1,233 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Theme tokens ────────────────────────────────────────────────────────── */
+/*
+ * Light mode = default (:root)
+ * Dark  mode = html.dark
+ * Components use var() — a single class change on <html> switches everything.
+ */
+
+:root {
+    /* Backgrounds */
+    --bg-page:      #EFF6FF;          /* blue-50 tint — feels clean & branded  */
+    --bg-surface:   #FFFFFF;
+    --bg-raised:    #F1F5F9;          /* slate-100                              */
+    --bg-overlay:   rgba(15,23,42,.04);
+
+    /* Borders */
+    --border:       rgba(15,23,42,.10);
+    --border-faint: rgba(15,23,42,.06);
+
+    /* Text */
+    --text-1:  #0F172A;               /* slate-900 */
+    --text-2:  #475569;               /* slate-600 */
+    --text-3:  #94A3B8;               /* slate-400 */
+
+    /* Decorative orbs / glows */
+    --orb-blue:    rgba(37,99,235,.14);
+    --orb-cyan:    rgba(0,212,255,.07);
+    --orb-indigo:  rgba(79,70,229,.07);
+
+    /* Grid pattern lines */
+    --grid-line:   rgba(15,23,42,.05);
+
+    /* Dot pattern */
+    --dot-color:   rgba(15,23,42,.07);
+
+    /* Scrollbar */
+    --sb-track:  #EFF6FF;
+    --sb-thumb:  #BFDBFE;
+    --sb-thumb-hover: #2563EB;
+
+    /* Misc */
+    --nav-blur-bg: rgba(255,255,255,.85);
+}
+
+html.dark {
+    /* Backgrounds */
+    --bg-page:      #050B18;
+    --bg-surface:   rgba(255,255,255,.03);
+    --bg-raised:    #0D1729;
+    --bg-overlay:   rgba(255,255,255,.03);
+
+    /* Borders */
+    --border:       rgba(255,255,255,.06);
+    --border-faint: rgba(255,255,255,.04);
+
+    /* Text */
+    --text-1:  #F8FAFC;
+    --text-2:  #CBD5E1;               /* slate-300 */
+    --text-3:  #475569;               /* slate-500 */
+
+    /* Decorative orbs */
+    --orb-blue:   rgba(37,99,235,.22);
+    --orb-cyan:   rgba(0,212,255,.12);
+    --orb-indigo: rgba(79,70,229,.08);
+
+    /* Grid */
+    --grid-line: rgba(255,255,255,.03);
+    --dot-color: rgba(255,255,255,.07);
+
+    /* Scrollbar */
+    --sb-track:  #050B18;
+    --sb-thumb:  #1E3A8A;
+    --sb-thumb-hover: #2563EB;
+
+    /* Misc */
+    --nav-blur-bg: rgba(5,11,24,.90);
+}
+
+/* ─── Base ──────────────────────────────────────────────────────────────── */
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        color-scheme: light dark;
+    }
+
+    body {
+        background-color: var(--bg-page);
+        color: var(--text-1);
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    ::selection {
+        background-color: rgba(37,99,235,.30);
+        color: #fff;
+    }
+
+    ::-webkit-scrollbar       { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--sb-track); }
+    ::-webkit-scrollbar-thumb {
+        background: var(--sb-thumb);
+        border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--sb-thumb-hover); }
+}
+
+/* ─── Components ─────────────────────────────────────────────────────────── */
+@layer components {
+
+    /* Glass card */
+    .glass {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* Raised surface (slightly elevated) */
+    .surface-raised {
+        background-color: var(--bg-raised);
+        border: 1px solid var(--border);
+    }
+
+    /* Badge pill */
+    .badge-pill {
+        @apply inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium;
+        border: 1px solid rgba(37,99,235,.30);
+        background-color: rgba(37,99,235,.09);
+        color: #2563eb;
+    }
+    html.dark .badge-pill {
+        border-color: rgba(59,130,246,.30);
+        background-color: rgba(59,130,246,.10);
+        color: #93c5fd; /* blue-300 */
+    }
+
+    /* Section typography */
+    .section-heading {
+        @apply text-3xl font-bold sm:text-4xl;
+        color: var(--text-1);
+    }
+    .section-subtext {
+        @apply mt-4 text-base sm:text-lg;
+        color: var(--text-2);
+    }
+
+    /* Buttons */
+    .btn-primary {
+        @apply inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/30 transition-all hover:-translate-y-0.5 hover:bg-blue-500 hover:shadow-blue-500/40 active:scale-[0.98];
+    }
+
+    .btn-ghost {
+        @apply inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition-all active:scale-[0.98];
+        border: 1px solid var(--border);
+        background-color: var(--bg-overlay);
+        color: var(--text-1);
+    }
+    .btn-ghost:hover {
+        border-color: rgba(37,99,235,.35);
+        background-color: rgba(37,99,235,.07);
+    }
+
+    /* Card hover lift */
+    .card-hover {
+        transition: all 0.3s ease;
+    }
+    .card-hover:hover {
+        transform: translateY(-3px);
+        border-color: rgba(37,99,235,.25) !important;
+        box-shadow: 0 12px 40px rgba(37,99,235,.10);
+    }
+}
+
+/* ─── Utilities ─────────────────────────────────────────────────────────── */
+@layer utilities {
+
+    /* Dot grid */
+    .bg-grid-dots {
+        background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+        background-size: 28px 28px;
+    }
+
+    /* Line grid */
+    .bg-grid-lines {
+        background-image:
+            linear-gradient(var(--grid-line) 1px, transparent 1px),
+            linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+        background-size: 60px 60px;
+    }
+
+    /* Gradient text — blue → cyan */
+    .text-gradient-blue {
+        @apply bg-clip-text text-transparent;
+        background-image: linear-gradient(135deg, #2563eb 0%, #00D4FF 100%);
+    }
+
+    /* Animated shimmer headline */
+    .text-shimmer {
+        background: linear-gradient(
+            90deg,
+            #2563eb 0%,
+            #00D4FF 25%,
+            #2563eb 50%,
+            #00D4FF 75%,
+            #2563eb 100%
+        );
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: shimmer 4s linear infinite;
+    }
+
+    /* Glow shadows */
+    .glow-blue    { box-shadow: 0 0 32px rgba(37,99,235,.25), 0 0 64px rgba(37,99,235,.10); }
+    .glow-blue-sm { box-shadow: 0 0 16px rgba(37,99,235,.20); }
+    .glow-cyan    { box-shadow: 0 0 32px rgba(0,212,255,.18); }
+
+    /* Nav blur background */
+    .nav-scrolled {
+        background-color: var(--nav-blur-bg);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+    }
+}
+
+/* ─── Keyframes ─────────────────────────────────────────────────────────── */
+@keyframes shimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position:  200% center; }
+}
